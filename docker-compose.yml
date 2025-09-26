@@ -1,0 +1,27 @@
+services:
+  web:
+    build: ./docker/web
+    container_name: yii2-book-catalog-web
+    ports:
+      - "8080:80"
+    volumes:
+      - ./yii2-book-catalog:/var/www/html
+      - ./docker/web/php.ini:/usr/local/etc/php/php.ini
+    depends_on:
+      - db
+  db:
+    image: mariadb:latest
+    container_name: yii2-book-catalog-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: book_catalog
+      MYSQL_USER: yii2
+      MYSQL_PASSWORD: yii2pass
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./db_data:/var/lib/mysql
+networks:
+  default:
+    driver: bridge
